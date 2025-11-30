@@ -1,50 +1,45 @@
-package com.example;
+package com.example.Service;
 
-import org.springframework.stereotype.Service;
 import com.example.dto.StudentDto;
-import com.example.Entity.StudentEntity;
-import com.example.Mapper.Mapper;
+import com.example.entity.StudentEntity;
+import com.example.Mapper.StudentMapper;
 import com.example.repository.StudentRep;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
-public class Service {
+@RequiredArgsConstructor
+public class StudentService {
 
-    private final StudentRepository repository;
-    private final StudentMapper mapper;
-
-    public Service(StudentRepository repository, StudentMapper mapper) {
-        this.repository = repository;
-        this.mapper = mapper;
-    }
-
-
-    public StudentDto create(StudentDto dto) {
-        StudentEntity entity = mapper.toEntity(dto);
-        StudentEntity saved = repository.save(entity);
-        return mapper.toDto(saved);
-    }
+    private final StudentRep studentRep;
+    private final StudentMapper studentMapper;
 
     public List<StudentDto> getAll() {
-        return mapper.toDtoList(repository.findAll());
+        return studentMapper.toDtoList(studentRep.findAll());
     }
 
-    public Optional<StudentDto> getById(Long id) {
-        return repository.findById(id).map(mapper::toDto);
+    public StudentDto getById(Long id) {
+        StudentEntity entity = studentRep.findById(id).orElseThrow();
+        return studentMapper.toDto(entity);
     }
 
-    public Optional<StudentDto> update(Long id, StudentDto dto) {
-        return repository.findById(id).map(existing -> {
-            existing.setFirstNameEntity(dto.getFirstNameStudent());
-            existing.setLastNameEntity(dto.getLastNameStudent());
-            StudentEntity updated = repository.save(existing);
-            return mapper.toDto(updated);
-        });
+    public StudentDto create(StudentDto dto) {
+        StudentEntity saved = studentRep.save(studentMapper.toEntity(dto));
+        return studentMapper.toDto(saved);
+    }
+
+    public StudentDto update(Long id, StudentDto dto) {
+        StudentEntity entity = studentRep.findById(id).orElseThrow();
+        entity.setFirstNameEntity(dto.getFirstNameStudent());
+        entity.setLastNameEntity(dto.getLastNameStudent());
+        entity.setAge(dto.getAge());
+        StudentEntity updated = studentRep.save(entity);
+        return studentMapper.toDto(updated);
     }
 
     public void delete(Long id) {
-        repository.deleteById(id);
+        studentRep.deleteById(id);
     }
 }

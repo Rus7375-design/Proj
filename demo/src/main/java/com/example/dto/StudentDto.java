@@ -1,5 +1,4 @@
-package src.main.java.com.example.dto;
-
+package com.example.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,9 +9,8 @@ import lombok.NoArgsConstructor;
 public class StudentDto {
 
     private Long id;
-
     private String firstNameStudent;
     private String lastNameStudent;
-    private String email;
+    private int age;
 
 }

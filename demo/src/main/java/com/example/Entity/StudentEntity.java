@@ -1,24 +1,22 @@
-package src.main.java.com.example.entity;
+package com.example.Entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import jakarta.persistence.*;
+import lombok.Data;
+
 @Entity
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
+@Table(name = "students")
 public class StudentEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(name = "fisrt_name")
+    @Column(name = "first_name")
     private String firstNameEntity;
-
     @Column(name = "last_name")
     private String lastNameEntity;
-
     private int age;
-
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
 }
